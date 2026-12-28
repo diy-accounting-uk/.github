@@ -25,18 +25,26 @@ Bookkeeping spreadsheets and filing software for small UK businesses, from [DIY 
 | [homebrew-diya-gl](https://github.com/diy-accounting-uk/homebrew-diya-gl) | The Homebrew tap for the `diya-gl` command |
 | [macports-ports](https://github.com/diy-accounting-uk/macports-ports) | A fork of the MacPorts tree, for our port of `diya-gl` |
 
-The company also has private repositories, for its own papers and its planning. A member who is signed in sees them in the member view of this page.
+**Where the work is run from.** [diya-repositoryminus1](https://github.com/diy-accounting-uk/diya-repositoryminus1) holds the board of open work, the plans, the rules and the skills for all of the repositories above. It is private, and so are the company's own papers. Members see the private repositories in the member view of this page.
 
 **The licence.** The source is there to read. Most of it is under the PolyForm Internal Use License 1.0.0, which lets you use it for your own business and does not let you pass it on. The DIYA-GL engine is under Apache 2.0. Each repository has its `LICENSE`, and [LICENSING.md](https://github.com/diy-accounting-uk/diya-spreadsheets/blob/main/LICENSING.md) says which licence covers which file.
 
-## Read the code on your computer
+## Work on your computer
+
+Start from `diya-repositoryminus1`, with the products beside it in one folder. You need access to it: ask at the address below.
 
 ```bash
-git clone https://github.com/diy-accounting-uk/diya-submit.git
-cd diya-submit
+mkdir diy-accounting && cd diy-accounting
+for r in diya-repositoryminus1 diya-submit diya-spreadsheets diya-www diya-root diya-ledger; do
+  gh repo clone diy-accounting-uk/$r
+done
+cd diya-repositoryminus1
+./ccode
 ```
 
-Start with `README.md`. `CLAUDE.md` has the rules of the code, the tests and the deploys, and it is the better map of the two larger repositories. With [Claude Code](https://code.claude.com/docs) installed, run `claude` in that folder and ask it to show you round.
+`./ccode` starts [Claude Code](https://code.claude.com/docs) there, with every product beside it. Send the first message below.
+
+With no access to it, you can clone any public repository and read its `README.md`.
 
 ## Ask Claude in your browser
 
@@ -44,14 +52,14 @@ You need a Claude plan that includes Claude Code, and a GitHub account.
 
 1. Open [claude.ai/code](https://claude.ai/code) and sign in.
 2. Connect GitHub when the page asks for it.
-3. Open the repository selector below the input box and choose the repository. A session can read any public repository.
-4. Send a first message such as this one:
+3. Open the repository selector below the input box and choose `diya-repositoryminus1`. With no access to it, choose a public repository: a session can read any of them.
+4. Send this as the first message:
 
    ```
-   Read README.md and CLAUDE.md. Tell me what this repository does, how its parts fit together, how it is tested and deployed, and where to start reading. Change nothing.
+   I am new here. Read README.md, and repositories.toml and CLAUDE.md if they are here. Then tell me what each repository is for, how work goes from a plan to production, and where to start reading. This is a visit: run no skill, start no task, and change nothing.
    ```
 
-Claude reads the repository's `CLAUDE.md` and its skills by itself. To push a change you need write access to the repository. [The documentation](https://code.claude.com/docs/en/web-quickstart) has each step in full.
+[The documentation](https://code.claude.com/docs/en/web-quickstart) has each step in full.
 
 ## Questions
 
